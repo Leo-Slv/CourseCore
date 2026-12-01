@@ -13,7 +13,7 @@ RUN dotnet tool install --global dotnet-ef --version 10.0.9
 
 ENTRYPOINT ["dotnet-ef", "database", "update", "--project", "CourseCore.csproj", "--startup-project", "CourseCore.csproj", "--context", "CourseCoreDbContext", "--configuration", "Release", "--no-build"]
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
 
 COPY --from=build /app/publish .
